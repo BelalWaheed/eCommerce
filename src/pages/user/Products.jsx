@@ -34,7 +34,6 @@ const starRating = (count) => {
 function Products() {
   const { products } = useSelector((state) => state.products);
   const dispatch = useDispatch();
-
   return (
     <div className="flex justify-center min-h-screen bg-gradient-to-l from-gray-50 to-gray-100 dark:from-[#0f172a] dark:to-[#1e293b] py-10">
       {products.length > 0 ? (
@@ -44,7 +43,7 @@ function Products() {
               <Card className="w-full max-w-sm flex flex-col justify-between dark:bg-[#1e293b] bg-white shadow-xl dark:shadow-md">
                 <CardHeader floated={false} className="relative h-52">
                   <img
-                    src={product.image}
+                    src={product?.image}
                     alt={product.title}
                     className="w-full h-full object-contain p-2"
                   />

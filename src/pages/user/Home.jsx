@@ -4,7 +4,7 @@ function Home() {
   return (
     <div className="">
       <div className=" ">
-        <div className="bg-[url('/main-1.jpg')] bg-center bg-no-repeat h-[calc(100vh-78px)]">
+        <div className="bg-[url('https://i.ibb.co/KjQVhBPg/main-1.jpg')] bg-center bg-no-repeat h-[calc(100vh-78px)]">
           <div className="text-red-500   h-full flex items-center justify-start ">
             <div className="flex flex-col items-center justify-center h-full">
               <div className="  flex items-center justify-center px-8">

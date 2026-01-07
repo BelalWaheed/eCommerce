@@ -27,7 +27,7 @@ const EditProduct = () => {
 
   async function getProductDetails() {
     try {
-      const res = await axios.get(`${URL}/items/${productid}`);
+      const res = await axios.get(`${URL}/products/${productid}`);
       if (res.status === 200) {
         dispatch(setViewProduct(res.data));
       }
@@ -65,7 +65,7 @@ const EditProduct = () => {
     e.preventDefault();
     if (!validate()) return;
     axios
-      .put(`${URL}/items/${productid}`, viewProduct)
+      .put(`${URL}/products/${productid}`, viewProduct)
       .then(() => {
         console.log("Product added successfully:");
         dispatch(setProductChanged(!productChanged));

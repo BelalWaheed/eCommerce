@@ -19,65 +19,86 @@ import { ComplexNavbar } from "./components/user/ComplexNavbar";
 function App() {
   const dispatch = useDispatch();
   const URL = import.meta.env.VITE_URL;
+
   const { logged, loggedUser } = useSelector((state) => state.profile);
   const { productChanged, userChanged } = useSelector((state) => state.flags);
-
-  async function getAllUsers() {
-    const res = await axios.get(`${URL}/users`);
-    const data = res.data;
-    dispatch(setAllUsers(data));
-  }
-
-  useEffect(() => {
-    getAllUsers();
-  }, [userChanged]);
-
-  async function getProducts() {
-    const res = await axios.get(`${URL}/items`);
-    if (res.status === 200) {
-      dispatch(setProducts(res.data));
-    } else {
-      console.log("Error fetching products");
-    }
-  }
-
-  useEffect(() => {
-    getProducts();
-  }, [productChanged]);
-
-  async function getUserData() {
-    if (localStorage.userI) {
-      dispatch(setLoading(true));
-      const res = await axios.get(`${URL}/users/${localStorage.userI}`);
-      if (res.status === 200) {
-        dispatch(setLoggedUser(res.data));
-        dispatch(setLogged(true));
-        dispatch(setLoading(false));
-      }
-    }
-  }
-
-  useEffect(() => {
-    getUserData();
-  }, [userChanged]);
-  useEffect(() => {
-    dispatch(resetCart());
-  }, [logged]);
-
   const { loading } = useSelector((state) => state.products);
+
   const location = useLocation();
   const pathname = location.pathname;
   const isAdminPath = pathname.startsWith("/admin");
 
-  if (loading) {
+  // ------------------------------
+  // Fetch all users and logged user
+  // ------------------------------
+  useEffect(() => {
+    async function fetchInitialData() {
+      try {
+        dispatch(setLoading(true));
+
+        // Fetch all users
+        const usersRes = await axios.get(`${URL}/users`);
+        dispatch(setAllUsers(usersRes.data));
+
+        // Fetch logged user if exists
+        if (localStorage.userI) {
+          const currentUserRes = await axios.get(
+            `${URL}/users/${localStorage.userI}`
+          );
+          dispatch(setLoggedUser(currentUserRes.data));
+          dispatch(setLogged(true));
+        }
+      } catch (err) {
+        console.error("Error fetching initial data:", err);
+      } finally {
+        dispatch(setLoading(false));
+      }
+    }
+
+    fetchInitialData();
+  }, [userChanged]);
+
+  // ------------------------------
+  // Fetch products
+  // ------------------------------
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        dispatch(setLoading(true));
+        const res = await axios.get(`${URL}/products`);
+        dispatch(setProducts(res.data));
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      } finally {
+        dispatch(setLoading(false));
+      }
+    }
+
+    fetchProducts();
+  }, [productChanged]);
+
+  // ------------------------------
+  // Reset cart only on logout
+  // ------------------------------
+  useEffect(() => {
+    if (!logged) {
+      dispatch(resetCart());
+    }
+  }, [logged]);
+
+
+  // ------------------------------
+  // Loading screen
+  // ------------------------------
+  if (loading || (loggedUser === null && localStorage.userI)) {
     return (
-      <div className="min-h-[calc(100vh-60px)] bg-gradient-to-l from-gray-50 to-gray-100 dark:from-[#0f172a] dark:to-[#1e293b] ">
+      <div className="min-h-[calc(100vh-60px)] bg-gradient-to-l from-gray-50 to-gray-100 dark:from-[#0f172a] dark:to-[#1e293b]">
         {isAdminPath ? <SimpleNav /> : <ComplexNavbar />}
 
-        <div className="flex items-center justify-center h-[calc(100vh-60px)] bg-gradient-to-l from-gray-50 to-gray-100 dark:from-[#0f172a] dark:to-[#1e293b] dark:text-white">
+        <div className="flex items-center justify-center h-[calc(100vh-60px)]">
           <div className="flex flex-col items-center space-y-6">
             <div className="w-16 h-16 border-4 border-blue-500 border-dashed rounded-full animate-spin"></div>
-            <p className="text-xl font-semibold animate-pulse">
+            <p className="text-xl font-semibold animate-pulse text-gray-700 dark:text-white">
               Loading, please wait...
             </p>
           </div>
@@ -85,6 +106,10 @@ function App() {
       </div>
     );
   }
+
+  // ------------------------------
+  // Admin check
+  // ------------------------------
   const isAdmin = loggedUser?.role === "admin";
 
   return (

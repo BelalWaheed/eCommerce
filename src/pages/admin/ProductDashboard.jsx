@@ -22,7 +22,7 @@ function ProductDashboard() {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`${URL}/items/${id}`);
+        await axios.delete(`${URL}/products/${id}`);
         Swal.fire("Deleted!", "The product has been deleted.", "success");
         dispatch(setProductChanged(!productChanged));
       } catch (error) {

@@ -47,7 +47,7 @@ const AddNewProduct = () => {
     e.preventDefault();
     if (!validate()) return;
     axios
-      .post(`${URL}/items`, product)
+      .post(`${URL}/products`, product)
       .then(() => {
         console.log("Product added successfully:");
         dispatch(setProductChanged(!productChanged));

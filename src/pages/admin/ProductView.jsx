@@ -20,19 +20,16 @@ const ProductView = () => {
 
   async function getProductDetails() {
     try {
-      const res = await axios.get(`${URL}/items/${productid}`);
+      const res = await axios.get(`${URL}/products/${productid}`);
       if (res.status === 200) {
         dispatch(setViewProduct(res.data));
       }
-    } catch (e) {
-      alert("Error fetching product details. Please try again later.");
-    }
+    } catch (e) {}
   }
 
   useEffect(() => {
     getProductDetails();
   }, [productid]);
-
 
   return (
     <div className="min-h-[calc(100vh-60px)] bg-gradient-to-tr from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white px-4 py-8 flex items-center justify-center">

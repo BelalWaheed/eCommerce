@@ -25,7 +25,7 @@ function Collections() {
             </div>
             <div className="md:w-1/2 flex justify-center">
               <img
-                src="/banner-1.jpg"
+                src="https://i.ibb.co/tMrPzvmk/banner-1.jpg"
                 alt="Fall Winter Collection 2025"
                 className="w-full max-w-lg object-cover md:h-[400px] md:translate-y-8 rounded-l-xl shadow-xl"
               />
@@ -37,7 +37,7 @@ function Collections() {
           <div className="flex flex-col-reverse  dark:bg-[#1B4965] md:flex-row items-center justify-between gap-8 py-8 md:py-0">
             <div className="md:w-1/2 flex justify-center">
               <img
-                src="/banner-2.jpg"
+                src="https://i.ibb.co/1GcbDVVM/banner-2.jpg"
                 alt="Spring Summer Collection 2025"
                 className="w-full max-w-lg object-cover md:h-[400px] md:translate-y-8 rounded-r-xl shadow-xl"
               />
@@ -81,7 +81,7 @@ function Collections() {
             </div>
             <div className="md:w-1/2 flex justify-center">
               <img
-                src="/banner-3.jpg"
+                src="https://i.ibb.co/dsTBbwjH/banner-3.jpg"
                 alt="Shoe Collection 2025"
                 className="w-full max-w-lg object-cover md:h-[400px] md:translate-y-8 rounded-l-xl shadow-xl"
               />
